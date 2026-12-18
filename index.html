@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ليث | محاضراتي — إعداد أحمد الهادي</title>
+<meta name="description" content="محاضرات وملفات أحمد الهادي مرتّبة مادة مادة: مذكرة، مقالي، أسئلة، وأسئلة محلولة.">
+<meta name="theme-color" content="#1e1b4b">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="script-src 'unsafe-inline'">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  :root{
+    color-scheme:light;
+    --ink:#0f172a; --muted:#64748b; --line:#e7ebf4;
+    --bg:#f1f4fb;
+  }
+  html{background-color:#f1f4fb; color-scheme:light; scroll-behavior:smooth}
+  body{
+    margin:0; color:#0f172a; background-color:#f1f4fb;
+    background-image:radial-gradient(rgba(99,102,241,.13) 1px, rgba(0,0,0,0) 1px);
+    background-size:22px 22px;
+    font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic","Geeza Pro",Arial,sans-serif;
+    font-size:17px; line-height:1.7;
+    -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:880px; margin:0 auto; padding:0 16px 64px}
+
+  /* ================= hero ================= */
+  .hero{
+    position:relative; overflow:hidden; color:#fff;
+    background-color:#1e1b4b;
+    background-image:linear-gradient(155deg,#191744 0%,#312e81 42%,#4c1d95 100%);
+    border-radius:0 0 34px 34px;
+    padding:34px 20px 30px;
+    box-shadow:0 26px 50px -34px rgba(49,46,129,.95);
+  }
+  .hero .glow{
+    position:absolute; border-radius:50%; pointer-events:none; filter:blur(2px);
+  }
+  .hero .glow.a{width:320px; height:320px; top:-150px; left:-90px;
+    background:radial-gradient(circle,rgba(129,140,248,.55),rgba(129,140,248,0) 70%)}
+  .hero .glow.b{width:360px; height:360px; bottom:-210px; right:-110px;
+    background:radial-gradient(circle,rgba(45,212,191,.42),rgba(45,212,191,0) 70%)}
+  .hero .dots{
+    position:absolute; inset:0; pointer-events:none; opacity:.5;
+    background-image:radial-gradient(rgba(255,255,255,.22) 1px, rgba(0,0,0,0) 1px);
+    background-size:20px 20px;
+    -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.85),rgba(0,0,0,0));
+    mask-image:linear-gradient(180deg,rgba(0,0,0,.85),rgba(0,0,0,0));
+  }
+  .hero-inner{position:relative; z-index:1; max-width:880px; margin:0 auto}
+  .brand{
+    display:inline-flex; align-items:center; gap:9px;
+    font-size:15px; font-weight:800; letter-spacing:.4px;
+    padding:7px 15px; border-radius:999px;
+    background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.28);
+  }
+  .brand .star{width:15px; height:15px; fill:#fbbf24}
+  h1{
+    margin:16px 0 4px; font-size:42px; line-height:1.15; font-weight:900; letter-spacing:-.6px;
+    text-shadow:0 10px 30px rgba(0,0,0,.25);
+  }
+  .by{margin:0; font-size:17px; font-weight:700; color:#c7d2fe}
+  .tagline{margin:14px 0 0; font-size:16px; color:#e0e7ff; max-width:50ch}
+  .stats{display:flex; flex-wrap:wrap; gap:10px; margin-top:20px}
+  .stat{
+    display:flex; align-items:baseline; gap:7px;
+    background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.24);
+    padding:9px 15px; border-radius:16px; font-size:14.5px; color:#eef2ff;
+  }
+  .stat b{font-size:22px; font-weight:900; color:#fff; line-height:1}
+  .searchwrap{margin-top:22px; position:relative}
+  .searchwrap svg{
+    position:absolute; right:16px; left:auto; top:50%; transform:translateY(-50%);
+    width:20px; height:20px; fill:#94a3b8;
+  }
+  .search{
+    width:100%; padding:16px 18px; border-radius:17px; border:0; outline:0;
+    font-family:inherit; font-size:17px; color:#0f172a;
+    background-color:#fff; box-shadow:0 12px 30px -16px rgba(15,23,42,.75);
+    padding-right:47px; padding-left:18px;
+    -webkit-appearance:none; appearance:none;
+  }
+  .search::placeholder{color:#94a3b8}
+
+  /* ================= chips ================= */
+  .chips{
+    display:flex; gap:9px; overflow-x:auto; padding:18px 2px 8px;
+    scrollbar-width:none; -webkit-overflow-scrolling:touch;
+  }
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto; display:inline-flex; align-items:center; gap:7px;
+    padding:9px 14px; border-radius:999px; text-decoration:none;
+    font-size:14.5px; font-weight:800; color:var(--c); background:#fff;
+    border:1px solid var(--line); white-space:nowrap;
+    box-shadow:0 2px 6px rgba(15,23,42,.05);
+  }
+  .chip-ico{display:inline-flex; width:18px; height:18px}
+  .chip-ico svg{width:18px; height:18px; fill:none; stroke:var(--c); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+
+  /* ================= subject card ================= */
+  .subject{
+    background:#fff; border-radius:22px; overflow:hidden;
+    border:1px solid var(--line);
+    box-shadow:0 2px 5px rgba(15,23,42,.05), 0 22px 44px -32px rgba(15,23,42,.55);
+    margin-top:18px;
+  }
+  .subject::before{
+    content:""; display:block; height:5px;
+    background-image:linear-gradient(90deg,var(--c),var(--c2));
+  }
+  .shead{
+    position:relative; display:flex; align-items:center; gap:13px;
+    padding:18px 16px 16px; overflow:hidden;
+    background-color:var(--soft);
+    background-image:linear-gradient(180deg,rgba(255,255,255,0) 0%,#fff 100%);
+    border-bottom:1px solid var(--line);
+  }
+  .ghost{
+    position:absolute; left:-10px; top:-16px;
+    font-size:84px; font-weight:900; line-height:1; color:var(--c);
+    opacity:.10; letter-spacing:-4px; pointer-events:none;
+  }
+  .hero-art{position:absolute; left:34px; top:50%; transform:translateY(-50%); display:none; opacity:.9}
+  .hero-art svg{width:250px; height:250px; fill:none; stroke:rgba(255,255,255,.20); stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round}
+  .ico{
+    position:relative; flex:0 0 auto; width:54px; height:54px; border-radius:17px;
+    display:grid; place-items:center;
+    background-image:linear-gradient(145deg,var(--c),var(--c2));
+    box-shadow:0 10px 20px -12px var(--c2), inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  .ico svg{width:28px; height:28px; fill:none; stroke:#fff; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round}
+  .sname{position:relative; flex:1 1 auto; min-width:0}
+  .meta{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .num{font-size:12.5px; font-weight:800; color:var(--c); letter-spacing:.4px}
+  .sname h2{margin:1px 0 0; font-size:21px; font-weight:900; line-height:1.35}
+  .count{
+    position:relative; flex:0 0 auto; font-size:12.5px; font-weight:800; color:#fff;
+    background-image:linear-gradient(145deg,var(--c),var(--c2));
+    padding:6px 12px; border-radius:999px;
+    box-shadow:0 8px 16px -10px var(--c2);
+  }
+
+  .files{list-style:none; margin:0; padding:6px}
+  .file{
+    display:flex; align-items:center; gap:12px;
+    padding:13px 12px; border-radius:15px;
+  }
+  .file + .file{border-top:1px solid #f1f5f9}
+  .ftext{flex:1 1 auto; min-width:0}
+  .ftitle{
+    display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+    font-size:17.5px; font-weight:800; line-height:1.45;
+  }
+  .badge{
+    font-size:11.5px; font-weight:800; padding:2px 9px; border-radius:999px;
+    color:var(--c); background:var(--soft); border:1px solid rgba(15,23,42,.04);
+  }
+  .fsub{font-size:14px; color:var(--muted); margin-top:2px}
+  .open{
+    flex:0 0 auto; display:inline-flex; align-items:center; gap:4px;
+    text-decoration:none; font-size:15px; font-weight:900; color:#fff;
+    background-image:linear-gradient(145deg,var(--c),var(--c2));
+    padding:11px 14px 11px 16px; border-radius:14px; min-height:46px;
+    box-shadow:0 10px 20px -14px var(--c2);
+  }
+  .open svg{width:16px; height:16px; fill:none; stroke:#fff; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; opacity:.95}
+  .open:active{transform:translateY(1px)}
+
+  .empty{display:none; text-align:center; color:var(--muted); padding:30px 0 8px; font-size:16px}
+  .empty.show{display:block}
+
+  footer{margin-top:30px; text-align:center; color:var(--muted); font-size:13.5px; line-height:2}
+  footer .line{
+    height:4px; width:120px; margin:0 auto 16px; border-radius:999px;
+    background-image:linear-gradient(90deg,#2563eb,#7c3aed,#0f766e,#16a34a,#b45309);
+    opacity:.75;
+  }
+  footer b{color:#475569}
+
+  @media (min-width:720px){
+    body{font-size:18px}
+    h1{font-size:54px}
+    .hero{padding:50px 34px 42px; border-radius:0 0 42px 42px}
+    .sname h2{font-size:23px}
+    .file{padding:15px 16px}
+    .ghost{font-size:98px}
+    .hero-art{display:block}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .subject{animation:rise .45s ease-out}
+    @keyframes rise{from{opacity:0; transform:translateY(7px)} to{opacity:1; transform:none}}
+    .open{transition:transform .14s ease, box-shadow .18s ease}
+    .open:hover{transform:translateY(-1px)}
+    .file{transition:background-color .15s ease}
+    .file:hover{background-color:#f8fafc}
+    .chip{transition:transform .14s ease}
+    .chip:hover{transform:translateY(-1px)}
+  }
+</style>
+</head>
+<body>
+<div class="hero">
+  <span class="glow a"></span>
+  <span class="glow b"></span>
+  <span class="dots"></span>
+  <div class="hero-art" aria-hidden="true">
+    <svg viewBox="0 0 200 200">
+      <path d="M100 62c-14-10-32-13-52-11v72c20-2 38 1 52 11"/>
+      <path d="M100 62c14-10 32-13 52-11v72c-20-2-38 1-52 11"/>
+      <path d="M100 62v72"/>
+      <path d="M100 44l4.6 11.2L116 56.6l-8.4 8.4 2 12.2L100 71.4 90.4 77.2l2-12.2-8.4-8.4 11.4-.4z"/>
+    </svg>
+  </div>
+  <div class="hero-inner">
+    <div class="brand">
+      <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.6 6.3 6.8.5-5.2 4.4 1.6 6.6-5.8-3.5-5.8 3.5 1.6-6.6L2.6 9.4l6.8-.5z"/></svg>
+      ليث
+    </div>
+    <h1>محاضراتي</h1>
+    <p class="by">إعداد: أحمد الهادي</p>
+    <p class="tagline">محاضراتك وملفاتك مرتّبة مادة مادة، وكل ملف بيفتح من هنا على طول.</p>
+    <div class="stats">
+      <div class="stat"><b>٣٤</b> ملف</div>
+      <div class="stat"><b>٧</b> مواد</div>
+      <div class="stat">كل الملفات PDF</div>
+    </div>
+    <div class="searchwrap">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2a8 8 0 1 0 4.9 14.3l5.4 5.4 1.4-1.4-5.4-5.4A8 8 0 0 0 10 2m0 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12"/></svg>
+      <input class="search" id="q" type="search" placeholder="دوّر على ملف…" autocomplete="off">
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <nav class="chips" aria-label="المواد">
+<a class="chip" href="#s1" style="--c:#2563eb"><span class="chip-ico"><svg viewBox="0 0 24 24"><circle cx="9.2" cy="9.2" r="3.1"/><path d="M9.2 3.4v1.5M9.2 13.5v1.5M3.4 9.2h1.5M13.5 9.2h1.5M5.1 5.1l1.1 1.1M12.2 12.2l1.1 1.1M13.3 5.1l-1.1 1.1M6.2 12.2l-1.1 1.1"/><path d="M7.8 19.6h8.3a3.2 3.2 0 0 0 .4-6.4 4.2 4.2 0 0 0-8 1.1 2.7 2.7 0 0 0-.7 5.3z"/></svg></span>خرائط الطقس والمناخ</a>
+<a class="chip" href="#s2" style="--c:#7c3aed"><span class="chip-ico"><svg viewBox="0 0 24 24"><path d="M12 3.2 20 7.6 12 12 4 7.6z"/><path d="M4 12.2 12 16.6 20 12.2"/><path d="M4 16.6 12 21 20 16.6"/></svg></span>نظم المعلومات الجغرافية (GIS)</a>
+<a class="chip" href="#s3" style="--c:#0f766e"><span class="chip-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M3.6 12h16.8"/><path d="M12 3.6c2.6 2.5 2.6 14.3 0 16.8M12 3.6c-2.6 2.5-2.6 14.3 0 16.8"/></svg></span>جغرافيا سياسية</a>
+<a class="chip" href="#s4" style="--c:#dc2626"><span class="chip-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.9v8.2M7.9 12h8.2"/></svg></span>جغرافيا طبية</a>
+<a class="chip" href="#s5" style="--c:#16a34a"><span class="chip-ico"><svg viewBox="0 0 24 24"><path d="M19.2 4.8C10 5.7 5.4 10.4 4.8 19.2c8.8-.6 13.5-5.2 14.4-14.4z"/><path d="M4.8 19.2c2.2-4.4 5.6-7.8 10-10"/></svg></span>جغرافية الموارد الطبيعية</a>
+<a class="chip" href="#s6" style="--c:#b45309"><span class="chip-ico"><svg viewBox="0 0 24 24"><path d="M12 3.6 20 19.4H4z"/><circle cx="12" cy="14.4" r="2.2"/></svg></span>المساحة الجيوديسية</a>
+<a class="chip" href="#s7" style="--c:#0369a1"><span class="chip-ico"><svg viewBox="0 0 24 24"><rect x="8.6" y="3.2" width="6.8" height="4.4" rx="1.2"/><path d="M12 7.6V20"/><path d="M12 11.4 5.6 20M12 11.4 18.4 20"/></svg></span>تدريبات ميدانية مساحية</a>
+  </nav>
+
+  <section class="subject" id="s1" style="--c:#2563eb;--c2:#1d4ed8;--soft:#dbeafe">
+    <div class="shead">
+      <span class="ghost">٠١</span>
+      <div class="ico"><svg viewBox="0 0 24 24"><circle cx="9.2" cy="9.2" r="3.1"/><path d="M9.2 3.4v1.5M9.2 13.5v1.5M3.4 9.2h1.5M13.5 9.2h1.5M5.1 5.1l1.1 1.1M12.2 12.2l1.1 1.1M13.3 5.1l-1.1 1.1M6.2 12.2l-1.1 1.1"/><path d="M7.8 19.6h8.3a3.2 3.2 0 0 0 .4-6.4 4.2 4.2 0 0 0-8 1.1 2.7 2.7 0 0 0-.7 5.3z"/></svg></div>
+      <div class="sname">
+        <div class="meta"><span class="num">المادة ١</span><span class="count">١٠ ملفات</span></div>
+        <h2>خرائط الطقس والمناخ</h2>
+      </div>
+    </div>
+    <ul class="files">
+      <li class="file" data-search="المذكرة ٨ صفحات · من سلايدات الدكتور مذكرة خرائط الطقس والمناخ">
+        <div class="ftext">
+          <div class="ftitle">المذكرة<span class="badge">مذكرة</span></div>
+          <div class="fsub">٨ صفحات · من سلايدات الدكتور</div>
+        </div>
+        <a class="open" href="خرائط-الطقس-مذكرة.pdf" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+          <span>افتح</span>
+        </a>
+      </li>
+      <li class="file" data-search="المحاضرة الأولى سلايدات الدكتور سلايدات خرائط الطقس والمناخ">
+        <div class="ftext">
+          <div class="ftitle">المحاضرة الأولى<span class="badge">سلايدات</span></div>
+          <div class="fsub">سلايدات الدكتور</div>
+        </div>
+        <a class="open" href="https://cdn.linqapp.com/attachments/partners/4e635ebb-d328-59f6-9d87-be1a13a739ca/d38e400f-7662-478e-8865-0c038dc60d21/%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D8%B6%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A7%D9%94%D9%88%D9%84%D9%8A%20%D9%84%D9%85%D8%A7%D8%AF%D8%A9%20%D8%AE%D8%B1%D8%A7%D9%8A%D9%94%D8%B7%20%D8%A7%D9%84%D8%B7%D9%82%D8%B3%20%D9%88%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%AE.pdf" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+          <span>افتح</span>
+        </a>
+      </li>
+      <li class="file" data-search="المحاضرة الثانية سلايدات الدكتور سلايدات خرائط الطقس والمناخ">
+        <div class="ftext">
+          <div class="ftitle">المحاضرة الثانية<span class="badge">سلايدات</span></div>
+          <div class="fsub">سلايدات الدكتور</div>
+        </div>
+        <a class="open" href="https://cdn.linqapp.com/attachments/partners/4e635ebb-d328-59f6-9d87-be1a13a739ca/180723a1-4c77-4957-a483-855dbda7ddbe/%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D8%B6%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%D8%A9%20%D9%84%D9%85%D8%A7%D8%AF%D8%A9%20%D8%AE%D8%B1%D8%A7%D9%8A%D9%94%D8%B7%20%D8%A7%D9%84%D8%B7%D9%82%D8%B3%20%D9%88%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%AE.pdf" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+          <span>افتح</span>
+        </a>
+      </li>
+      <li class="file" data-search="المحاضرة الثالثة سلايدات الدكتور سلايدات خرائط الطقس والمناخ">
+        <div class="ftext">
+          <div class="ftitle">المحاضرة الثالثة<span class="badge">سلايدات</span></div>
+          <div class="fsub">سلايدات الدكتور</div>
+        </div>
+        <a class="open" href="https://cdn.linqapp.com/attachments/partners/4e635ebb-d328-59f6-9d87-be1a13a739ca/50bea931-17e0-4df3-9c4e-7a0133de616f/%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D8%B6%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%D8%A9%20%D9%84%D9%85%D8%A7%D8%AF%D8%A9%20%D8%AE%D8%B1%D8%A7%D9%8A%D9%94%D8%B7%20%D8%A7%D9%84%D8%B7%D9%82%D8%B3%20%D9%88%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%AE.pdf" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+          <span>افتح</span>
+        </a>
+      </li>
+      <li class="file" data-search="المقالي إجابات مقالية مختصرة · ٦ صفحات مقالي خرائط الطقس والمناخ">
+        <div class="ftext">
+          <div class="ftitle">المقالي<span class="badge">مقالي</span></div>
+          <div class="fsub">إجابات مقالية مختصرة · ٦ صفحات</div>
+        </div>
+        <a class="open" href="خرائط-الطقس-مقالي.pdf" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+          <span>افتح</span>
+        </a>
+      </li>
+      <li class="file" data-search="أسئلة السلايدات ٨٥ سؤال بدون حل أسئلة خرائط الطقس والمناخ">
+        <div class="ftext">
+          <div class="ftitle">أسئلة السلايدات<span class="badge">أسئلة</span></div>
+          <div class="fsub">٨٥ سؤال بدون حل</div>
+        </div>
+        <a class="open" href="https://cdn.linqapp.com/attachments/partners/4e635ebb-d328-59f6-9d87-be1a13a739ca/3c3b445d-6387-49b1-826c-8f2219213f33/%D8%AE%D8%B1%D8%A7%D8%A6%D8%B7%20%D8%A7%D9%84%D8%B7%D9%82%D8%B3%20-%20%D8%A3%D8%B3%D8%A6%D9%84%D8%A9.pdf" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+          <span>افتح</span>
+        </a>
+      </li>
+      <li class="file" data-search="أسئلة السلايدات محلولة نفس الـ٨٥ سؤال بالحل محلولة خرائط الطقس والمناخ">
+        <div class="ftext">
+          <div class="ftitle">أسئلة السلايدات محلولة<span class="badge">محلولة</span></div>
+          <div class="fsub">نفس الـ٨٥ سؤال بالحل</div>
+        </div>
+        <a class="open" href="https://cdn.linqapp.com/attachments/partners/4e635ebb-d328-59f6-9d87-be1a13a739ca/0eb5fc19-50a1-4ed3-8273-0ba66dcea839/%D8%AE%D8%B1%D8%A7%D8%A6%D8%B7%20%D8%A7%D9%84%D8%B7%D9%82%D8%B3%20-%20%D8%A3%D8%B3%D8%A6%D9%84%D8%A9%20%D9%85%D8%AD%D9%84%D9%88%D9%84%D8%A9.pdf" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+          <span>افتح</span>
+        </a>
+      </li>
+      <li class="file" data-search="بنك الأسئلة ١١٢ سؤال: ٣٢ صح وغلط و٨٠ اختيار من متعدد · ٢٢ صفحة بنك خرائط الطقس والمناخ">
+        <div class="ftext">
+          <div class="ftitle">بنك الأسئلة<span class="badge">بنك</span></div>
+          <div class="fsub">١١٢ سؤال: ٣٢ صح وغلط و٨٠ اختيار من متعدد · ٢٢ صفحة</div>
+        </div>
+        <a class="open" href="https://cdn.linqapp.com/attachments/partners/4e635ebb-d328-59f6-9d87-be1a13a739ca/ade7361c-7f88-4823-9c8a-a23a03f307fb/%D8%AE%D8%B1%D8%A7%D8%A6%D8%B7%20%D8%A7%D9%84%D8%B7%D9%82%D8%B3%20-%20%D8%A8%D9%86%D9%83%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A6%D9%84%D8%A9.pdf" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+          <span>افتح</span>
+        </a>
+      </li>
+      <li class="file" data-search="بنك الأسئلة محلول نفس الـ١١٢ سؤال بالحل · ٢٢ صفحة محلولة خرائط الطقس والمناخ">
+        <div class="ftext">
+          <div class="ftitle">بنك الأسئلة محلول<span class="badge">محلولة</span></div>
+          <div class="fsub">نفس الـ١١٢ سؤال بالحل · ٢٢ صفحة</div>
+        </div>
+        <a class="open" href="https://cdn.linqapp.com/attachments/partners/4e635ebb-d328-59f6-9d87-be1a13a739ca/a7dd9d55-d801-4f75-9d6c-823364e55a6c/%D8%AE%D8%B1%D8%A7%D8%A6%D8%B7%20%D8%A7%D9%84%D8%B7%D9%82%D8%B3%20-%20%D8%A8%D9%86%D9%83%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A6%D9%84%D8%A9%20%D9%85%D8%AD%D9%84%D9%88%D9%84.pdf" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+          <span>افتح</span>
+        </a>
+      </li>
+      <li class="file" data-search="حل الامتحان النسخة المراجَعة على السلايدات رمز رمز محلولة خرائط الطقس والمناخ">
+        <div class="ftext">
+          <div class="ftitle">حل الامتحان<span class="badge">محلولة</span></div>
+          <div class="fsub">النسخة المراجَعة على السلايدات رمز رمز</div>
+        </div>
+        <a class="open" href="https://cdn.linqapp.com/attachments/partners/4e635ebb-d328-59f6-9d87-be1a13a739ca/5582c861-b928-419e-a98d-5cf94573ecba/%D8%AD%D9%84%20%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86%20%D8%AE%D8%B1%D8%A7%D8%A6%D8%B7%20%D8%A7%D9%84%D8%B7%D9%82%D8%B3%20-%20%D8%A8%D8%B9%D8%AF%20%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9%20%D8%A7%D9%84%D8%B1%D9%85%D9%88%D8%B2.pdf" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+          <span>افتح</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+  <section class="subject" id="s2" style="--c:#7c3aed;--c2:#5b21b6;--soft:#ede9fe">
+    <div class="shead">
+      <span class="ghost">٠٢</span>
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3.2 20 7.6 12 12 4 7.6z"/><path d="M4 12.2 12 16.6 20 12.2"/><path d="M4 16.6 12 21 20 16.6"/></svg></div>
+      <div class="sname">
+        <div class="meta"><span class="num">المادة ٢</span><span class="count">٤ ملفات</span></div>
+        <h2>نظم المعلومات الجغرافية (GIS)</h2>
+      </div>
+    </div>
+    <ul class="files">
+      <li class="file" data-search="المذكرة ١٨ صفحة مذكرة نظم المعلومات الجغرافية (gis)">
+        <div class="ftext">
+          <div class="ftitle">المذكرة<span class="badge">مذكرة</span></div>
+          <div class="fsub">١٨ صفحة</div>
+        </div>
+        <a class="open" href="https://cdn.linqapp.com/attachments/partners/4e635ebb-d328-59f6-9d87-be1a13a739ca/197df0ba-e14c-4a05-9a36-f12666d839c6/GIS%20-%20%D9%85%D8%B0%D9%83%D8%B1%D8%A9.pdf" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+          <span>افتح</span>
+        </a>
+      </li>
+      <li class="file" data-search="المقالي إجابات الأسئلة المقالية · ٤ صفحات مقالي نظم المعلومات الجغرافية (gis)">
+        <div class="ftext">
+          <div class="ftitle">المقالي<span class="badge">مقالي</span></div>
+          <div class="fsub">إجابات الأسئلة المقالية · ٤ صفحات</div>
+        </div>
+        <a class="open" href="https://cdn.linqapp.com/attachments/partners/4e635ebb-d328-59f6-9d87-be1a13a739ca/2a652cac-ec37-486b-8eb5-6d04c4f52376/GIS%20-%20%D9%85%D9%82%D8%A7%D9%84%D9%8A%20%D8%A7%D9%84%D8%AF%D9%83%D8%AA%D9%88%D8%B1.pdf" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+          <span>افتح</span>
+        </a>
+      </li>
+      <li class="file" data-search="الأسئلة بدون حل · ١٦ صفحة أسئلة نظم المعلومات الجغرافية (gis)">
+        <div class="ftext">
+          <div class="ftitle">الأسئلة<span class="badge">أسئلة</span></div>
+          <div class="fsub">بدون حل · ١٦ صفحة</div>
+        </div>
+        <a class="open" href="https://cdn.linqapp.com/attachments/partners/4e635ebb-d328-59f6-9d87-be1a13a739ca/bbe04300-2d2d-4404-ac65-ee2ec0d71d76/GIS%20-%20%D8%A3%D8%B3%D8%A6%D9%84%D8%A9.pdf" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+          <span>افتح</span>
+        </a>
+      </li>
+      <li class="file" data-search="الأسئلة محلولة نفس الأسئلة بالحل · ١٧ صفحة محلولة نظم المعلومات الجغرافية (gis)">
+        <div class="ftext">
+          <div class="ftitle">الأسئلة محلولة<span class="badge">محلولة</span></div>
+          <div class="fsub">نفس الأسئلة بالحل · ١٧ صفحة</div>
+        </div>
+        <a class="open" href="https://cdn.linqapp.com/attachments/partners/4e635ebb-d328-59f6-9d87-be1a13a739ca/74c909f6-9522-40ae-9b2f-6cf4a7ca508c/GIS%20-%20%D8%A3%D8%B3%D8%A6%D9%84%D8%A9%20%D9%85%D8%AD%D9%84%D9%88%D9%84%D8%A9.pdf" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+          <span>افتح</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+  <section class="subject" id="s3" style="--c:#0f766e;--c2:#115e59;--soft:#ccfbf1">
+    <div class="shead">
+      <span class="ghost">٠٣</span>
+      <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M3.6 12h16.8"/><path d="M12 3.6c2.6 2.5 2.6 14.3 0 16.8M12 3.6c-2.6 2.5-2.6 14.3 0 16.8"/></svg></div>
+      <div class="sname">
+        <div class="meta"><span class="num">المادة ٣</span><span class="count">٤ ملفات</span></div>
+        <h2>جغرافيا سياسية</h2>
+      </div>
+    </div>
+    <ul class="files">
+      <li class="file" data-search="المذكرة ١٩ صفحة مذكرة جغرافيا سياسية">
+        <div class="ftext">
+          <div class="ftitle">المذكرة<span class="badge">مذكرة</span></div>
+          <div class="fsub">١٩ صفحة</div>
+        </div>
+        <a class="open" href="https://cdn.linqapp.com/attachments/partners/4e635ebb-d328-59f6-9d87-be1a13a739ca/c5d02f53-b13e-4ffb-8f55-dde24196123b/%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A7%20%D8%B3%D9%8A%D8%A7%D8%B3%D9%8A%D8%A9%20-%20%D9%85%D8%B0%D9%83%D8%B1%D8%A9.pdf" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+          <span>افتح</span>
+        </a>
+      </li>
+      <li class="file" data-search="المقالي إجابات الأسئلة المقالية · ٧ صفحات مقالي جغرافيا سياسية">
+        <div class="ftext">
+          <div class="ftitle">المقالي<span class="badge">مقالي</span></div>
+          <div class="fsub">إجابات الأسئلة المقالية · ٧ صفحات</div>
+        </div>
+        <a class="open" href="الجغرافيا-السياسية-مقالي.pdf" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+          <span>افتح</span>
+        </a>
+      </li>
+      <li class="file" data-search="الأسئلة بدون حل · ١٧ صفحة أسئلة جغرافيا سياسية">
+        <div class="ftext">
+          <div class="ftitle">الأسئلة<span class="badge">أسئلة</span></div>
+          <div class="fsub">بدون حل · ١٧ صفحة</div>
+        </div>
+        <a class="open" href="https://cdn.linqapp.com/attachments/partners/4e635ebb-d328-59f6-9d87-be1a13a739ca/dd42ba10-2940-4beb-9192-f0abcb7d77b4/%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A7%20%D8%B3%D9%8A%D8%A7%D8%B3%D9%8A%D8%A9%20-%20%D8%A3%D8%B3%D8%A6%D9%84%D8%A9.pdf" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+          <span>افتح</span>
+        </a>
+      </li>
+      <li class="file" data-search="الأسئلة محلولة نفس الأسئلة بالحل · ١٩ صفحة محلولة جغرافيا سياسية">
+        <div class="ftext">
+          <div class="ftitle">الأسئلة محلولة<span class="badge">محلولة</span></div>
+          <div class="fsub">نفس الأسئلة بالحل · ١٩ صفحة</div>
+        </div>
+        <a class="open" href="https://cdn.linqapp.com/attachments/partners/4e635ebb-d328-59f6-9d87-be1a13a739ca/056681ee-3b4c-4411-8ec1-9887710cb5e0/%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A7%20%D8%B3%D9%8A%D8%A7%D8%B3%D9%8A%D8%A9%20-%20%D8%A3%D8%B3%D8%A6%D9%84%D8%A9%20%D9%85%D8%AD%D9%84%D9%88%D9%84%D8%A9.pdf" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+          <span>افتح</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+  <section class="subject" id="s4" style="--c:#dc2626;--c2:#b91c1c;--soft:#fee2e2">
+    <div class="shead">
+      <span class="ghost">٠٤</span>
+      <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.9v8.2M7.9 12h8.2"/></svg></div>
+      <div class="sname">
+        <div class="meta"><span class="num">المادة ٤</span><span class="count">٤ ملفات</span></div>
+        <h2>جغرافيا طبية</h2>
+      </div>
+    </div>
+    <ul class="files">
+      <li class="file" data-search="المذكرة ٢٨ صفحة مذكرة جغرافيا طبية">
+        <div class="ftext">
+          <div class="ftitle">المذكرة<span class="badge">مذكرة</span></div>
+          <div class="fsub">٢٨ صفحة</div>
+        </div>
+        <a class="open" href="https://cdn.linqapp.com/attachments/partners/4e635ebb-d328-59f6-9d87-be1a13a739ca/91b42f89-4894-4341-a11b-4e358ae21ae7/%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A7%20%D8%B7%D8%A8%D9%8A%D8%A9%20-%20%D9%85%D8%B0%D9%83%D8%B1%D8%A9.pdf" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+          <span>افتح</span>
+        </a>
+      </li>
+      <li class="file" data-search="المقالي إجابات مقالية مختصرة · ٤ صفحات مقالي جغرافيا طبية">
+        <div class="ftext">
+          <div class="ftitle">المقالي<span class="badge">مقالي</span></div>
+          <div class="fsub">إجابات مقالية مختصرة · ٤ صفحات</div>
+        </div>
+        <a class="open" href="الجغرافيا-الطبية-مقالي.pdf" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+          <span>افتح</span>
+        </a>
+      </li>
+      <li class="file" data-search="الأسئلة بدون حل · ٣٤ صفحة أسئلة جغرافيا طبية">
+        <div class="ftext">
+          <div class="ftitle">الأسئلة<span class="badge">أسئلة</span></div>
+          <div class="fsub">بدون حل · ٣٤ صفحة</div>
+        </div>
+        <a class="open" href="https://cdn.linqapp.com/attachments/partners/4e635ebb-d328-59f6-9d87-be1a13a739ca/53a1fd11-9a16-468e-acf1-e9d4db66c931/%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A7%20%D8%B7%D8%A8%D9%8A%D8%A9%20-%20%D8%A3%D8%B3%D8%A6%D9%84%D8%A9.pdf" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+          <span>افتح</span>
+        </a>
+      </li>
+      <li class="file" data-search="الأسئلة محلولة نفس الأسئلة بالحل · ٣٨ صفحة محلولة جغرافيا طبية">
+        <div class="ftext">
+          <div class="ftitle">الأسئلة محلولة<span class="badge">محلولة</span></div>
+          <div class="fsub">نفس الأسئلة بالحل · ٣٨ صفحة</div>
+        </div>
+        <a class="open" href="https://cdn.linqapp.com/attachments/partners/4e635ebb-d328-59f6-9d87-be1a13a739ca/1d526677-1ae5-4e5f-8b90-a974a012cdf3/%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A7%20%D8%B7%D8%A8%D9%8A%D8%A9%20-%20%D8%A3%D8%B3%D8%A6%D9%84%D8%A9%20%D9%85%D8%AD%D9%84%D9%88%D9%84%D8%A9.pdf" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+          <span>افتح</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+  <section class="subject" id="s5" style="--c:#16a34a;--c2:#15803d;--soft:#dcfce7">
+    <div class="shead">
+      <span class="ghost">٠٥</span>
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M19.2 4.8C10 5.7 5.4 10.4 4.8 19.2c8.8-.6 13.5-5.2 14.4-14.4z"/><path d="M4.8 19.2c2.2-4.4 5.6-7.8 10-10"/></svg></div>
+      <div class="sname">
+        <div class="meta"><span class="num">المادة ٥</span><span class="count">٤ ملفات</span></div>
+        <h2>جغرافية الموارد الطبيعية</h2>
+      </div>
+    </div>
+    <ul class="files">
+      <li class="file" data-search="المذكرة ٣٠ صفحة مذكرة جغرافية الموارد الطبيعية">
+        <div class="ftext">
+          <div class="ftitle">المذكرة<span class="badge">مذكرة</span></div>
+          <div class="fsub">٣٠ صفحة</div>
+        </div>
+        <a class="open" href="https://cdn.linqapp.com/attachments/partners/4e635ebb-d328-59f6-9d87-be1a13a739ca/9cf636e8-1701-400c-87e4-8c7d03b69ac1/%D9%85%D9%88%D8%A7%D8%B1%D8%AF%20%D8%B7%D8%A8%D9%8A%D8%B9%D9%8A%D8%A9%20-%20%D9%85%D8%B0%D9%83%D8%B1%D8%A9.pdf" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+          <span>افتح</span>
+        </a>
+      </li>
+      <li class="file" data-search="إجابات المقالي النسخة النهائية · ١١ صفحة مقالي جغرافية الموارد الطبيعية">
+        <div class="ftext">
+          <div class="ftitle">إجابات المقالي<span class="badge">مقالي</span></div>
+          <div class="fsub">النسخة النهائية · ١١ صفحة</div>
+        </div>
+        <a class="open" href="https://cdn.linqapp.com/attachments/partners/4e635ebb-d328-59f6-9d87-be1a13a739ca/bf7fc06f-2eaf-4d71-a7da-6eb8900fa17f/%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B1%D8%AF%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%B9%D9%8A%D8%A9%20-%20%D8%A5%D8%AC%D8%A7%D8%A8%D8%A7%D8%AA%20%D9%85%D9%82%D8%A7%D9%84%D9%8A%20-%20%D9%86%D8%B3%D8%AE%D8%A9%20%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9.pdf" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+          <span>افتح</span>
+        </a>
+      </li>
+      <li class="file" data-search="الأسئلة بدون حل · ٥٧ صفحة أسئلة جغرافية الموارد الطبيعية">
+        <div class="ftext">
+          <div class="ftitle">الأسئلة<span class="badge">أسئلة</span></div>
+          <div class="fsub">بدون حل · ٥٧ صفحة</div>
+        </div>
+        <a class="open" href="https://cdn.linqapp.com/attachments/partners/4e635ebb-d328-59f6-9d87-be1a13a739ca/b2ccf578-7ff6-4754-a367-a64807b3dccd/%D9%85%D9%88%D8%A7%D8%B1%D8%AF%20%D8%B7%D8%A8%D9%8A%D8%B9%D9%8A%D8%A9%20-%20%D8%A3%D8%B3%D8%A6%D9%84%D8%A9.pdf" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+          <span>افتح</span>
+        </a>
+      </li>
+      <li class="file" data-search="الأسئلة محلولة نفس الأسئلة بالحل · ٦٠ صفحة محلولة جغرافية الموارد الطبيعية">
+        <div class="ftext">
+          <div class="ftitle">الأسئلة محلولة<span class="badge">محلولة</span></div>
+          <div class="fsub">نفس الأسئلة بالحل · ٦٠ صفحة</div>
+        </div>
+        <a class="open" href="https://cdn.linqapp.com/attachments/partners/4e635ebb-d328-59f6-9d87-be1a13a739ca/d9d551f5-fdd2-4662-9fb2-b0dc05d02453/%D9%85%D9%88%D8%A7%D8%B1%D8%AF%20%D8%B7%D8%A8%D9%8A%D8%B9%D9%8A%D8%A9%20-%20%D8%A3%D8%B3%D8%A6%D9%84%D8%A9%20%D9%85%D8%AD%D9%84%D9%88%D9%84%D8%A9.pdf" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+          <span>افتح</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+  <section class="subject" id="s6" style="--c:#b45309;--c2:#92400e;--soft:#fef3c7">
+    <div class="shead">
+      <span class="ghost">٠٦</span>
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3.6 20 19.4H4z"/><circle cx="12" cy="14.4" r="2.2"/></svg></div>
+      <div class="sname">
+        <div class="meta"><span class="num">المادة ٦</span><span class="count">٣ ملفات</span></div>
+        <h2>المساحة الجيوديسية</h2>
+      </div>
+    </div>
+    <ul class="files">
+      <li class="file" data-search="المذكرة ٧٩ صفحة · شرح المادة كامل مذكرة المساحة الجيوديسية">
+        <div class="ftext">
+          <div class="ftitle">المذكرة<span class="badge">مذكرة</span></div>
+          <div class="fsub">٧٩ صفحة · شرح المادة كامل</div>
+        </div>
+        <a class="open" href="المساحة-الجيوديسية-مذكرة.pdf" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+          <span>افتح</span>
+        </a>
+      </li>
+      <li class="file" data-search="شرح المسألتين ٥ صفحات · خطوة بخطوة شرح المساحة الجيوديسية">
+        <div class="ftext">
+          <div class="ftitle">شرح المسألتين<span class="badge">شرح</span></div>
+          <div class="fsub">٥ صفحات · خطوة بخطوة</div>
+        </div>
+        <a class="open" href="المساحة-الجيوديسية-شرح-المسألتين.pdf" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+          <span>افتح</span>
+        </a>
+      </li>
+      <li class="file" data-search="أسئلة نظرية ٨٧ سؤال أسئلة المساحة الجيوديسية">
+        <div class="ftext">
+          <div class="ftitle">أسئلة نظرية<span class="badge">أسئلة</span></div>
+          <div class="fsub">٨٧ سؤال</div>
+        </div>
+        <a class="open" href="المساحة-الجيوديسية-أسئلة-نظرية.pdf" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+          <span>افتح</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+  <section class="subject" id="s7" style="--c:#0369a1;--c2:#075985;--soft:#e0f2fe">
+    <div class="shead">
+      <span class="ghost">٠٧</span>
+      <div class="ico"><svg viewBox="0 0 24 24"><rect x="8.6" y="3.2" width="6.8" height="4.4" rx="1.2"/><path d="M12 7.6V20"/><path d="M12 11.4 5.6 20M12 11.4 18.4 20"/></svg></div>
+      <div class="sname">
+        <div class="meta"><span class="num">المادة ٧</span><span class="count">٥ ملفات</span></div>
+        <h2>تدريبات ميدانية مساحية</h2>
+      </div>
+    </div>
+    <ul class="files">
+      <li class="file" data-search="المذكرة ٢٩ صفحة مذكرة تدريبات ميدانية مساحية">
+        <div class="ftext">
+          <div class="ftitle">المذكرة<span class="badge">مذكرة</span></div>
+          <div class="fsub">٢٩ صفحة</div>
+        </div>
+        <a class="open" href="https://cdn.linqapp.com/attachments/partners/4e635ebb-d328-59f6-9d87-be1a13a739ca/480f69da-ead5-471b-be73-c4bfce0e1bc9/%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%D8%A7%D8%AA%20%D9%85%D9%8A%D8%AF%D8%A7%D9%86%D9%8A%D8%A9%20%D9%85%D8%B3%D8%A7%D8%AD%D9%8A%D8%A9%20-%20%D9%85%D8%B0%D9%83%D8%B1%D8%A9.pdf" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+          <span>افتح</span>
+        </a>
+      </li>
+      <li class="file" data-search="المقالي النسخة الأخيرة · ١٧ صفحة مقالي تدريبات ميدانية مساحية">
+        <div class="ftext">
+          <div class="ftitle">المقالي<span class="badge">مقالي</span></div>
+          <div class="fsub">النسخة الأخيرة · ١٧ صفحة</div>
+        </div>
+        <a class="open" href="https://cdn.linqapp.com/attachments/partners/4e635ebb-d328-59f6-9d87-be1a13a739ca/10a53d56-4016-4674-a74e-23391f0d5235/%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%D8%A7%D8%AA%20%D9%85%D9%8A%D8%AF%D8%A7%D9%86%D9%8A%D8%A9%20%D9%85%D8%B3%D8%A7%D8%AD%D9%8A%D8%A9%20-%20%D9%85%D9%82%D8%A7%D9%84%D9%8A.pdf" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+          <span>افتح</span>
+        </a>
+      </li>
+      <li class="file" data-search="الأسئلة بدون حل · ٤٧ صفحة أسئلة تدريبات ميدانية مساحية">
+        <div class="ftext">
+          <div class="ftitle">الأسئلة<span class="badge">أسئلة</span></div>
+          <div class="fsub">بدون حل · ٤٧ صفحة</div>
+        </div>
+        <a class="open" href="https://cdn.linqapp.com/attachments/partners/4e635ebb-d328-59f6-9d87-be1a13a739ca/f57c8331-2c9a-44d9-8de3-f0cd39b8f574/%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%D8%A7%D8%AA%20%D9%85%D9%8A%D8%AF%D8%A7%D9%86%D9%8A%D8%A9%20%D9%85%D8%B3%D8%A7%D8%AD%D9%8A%D8%A9%20-%20%D8%A3%D8%B3%D8%A6%D9%84%D8%A9.pdf" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+          <span>افتح</span>
+        </a>
+      </li>
+      <li class="file" data-search="الأسئلة محلولة نفس الأسئلة بالحل · ٥٥ صفحة محلولة تدريبات ميدانية مساحية">
+        <div class="ftext">
+          <div class="ftitle">الأسئلة محلولة<span class="badge">محلولة</span></div>
+          <div class="fsub">نفس الأسئلة بالحل · ٥٥ صفحة</div>
+        </div>
+        <a class="open" href="https://cdn.linqapp.com/attachments/partners/4e635ebb-d328-59f6-9d87-be1a13a739ca/755ac50a-2633-402d-a331-9dc49874d24d/%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%D8%A7%D8%AA%20%D9%85%D9%8A%D8%AF%D8%A7%D9%86%D9%8A%D8%A9%20%D9%85%D8%B3%D8%A7%D8%AD%D9%8A%D8%A9%20-%20%D8%A3%D8%B3%D8%A6%D9%84%D8%A9%20%D9%85%D8%AD%D9%84%D9%88%D9%84%D8%A9.pdf" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+          <span>افتح</span>
+        </a>
+      </li>
+      <li class="file" data-search="كتاب الميدانية كتاب الدكتور كتاب تدريبات ميدانية مساحية">
+        <div class="ftext">
+          <div class="ftitle">كتاب الميدانية<span class="badge">كتاب</span></div>
+          <div class="fsub">كتاب الدكتور</div>
+        </div>
+        <a class="open" href="https://cdn.linqapp.com/attachments/partners/4e635ebb-d328-59f6-9d87-be1a13a739ca/7dfb94e2-74e4-41a4-aeb9-be6d4b1d1dc1/%D9%83%D8%AA%D8%A7%D8%A8%20%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%D8%A7%D8%AA%20%D9%85%D9%8A%D8%AF%D8%A7%D9%86%D9%8A%D8%A9%20%D9%85%D8%B3%D8%A7%D8%AD%D9%8A%D8%A9.pdf" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+          <span>افتح</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <div class="empty" id="empty">مفيش ملف بالاسم ده. جرّب كلمة تانية.</div>
+
+  <footer>
+    <div class="line"></div>
+    <div><b>ليث</b> · محاضراتي · إعداد أحمد الهادي</div>
+    <div>كل ملف بيفتح على الموبايل على طول. آخر تحديث: ديسمبر ٢٠٢٦.</div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var q = document.getElementById('q');
+  var files = [].slice.call(document.querySelectorAll('.file'));
+  var sections = [].slice.call(document.querySelectorAll('.subject'));
+  var empty = document.getElementById('empty');
+  function norm(s) { return (s || '').toLowerCase().replace(/[\u064B-\u0652\u0670\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').trim(); }
+  function apply() {
+    var term = norm(q.value);
+    var shown = 0;
+    files.forEach(function (f) {
+      var hit = !term || norm(f.getAttribute('data-search')).indexOf(term) !== -1;
+      f.style.display = hit ? '' : 'none';
+      if (hit) shown++;
+    });
+    sections.forEach(function (s) {
+      var visible = [].slice.call(s.querySelectorAll('.file')).some(function (f) { return f.style.display !== 'none'; });
+      s.style.display = visible ? '' : 'none';
+    });
+    empty.classList.toggle('show', shown === 0);
+  }
+  q.addEventListener('input', apply);
+})();
+</script>
+</body>
+</html>
