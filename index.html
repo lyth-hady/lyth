@@ -687,20 +687,27 @@
   var ua = navigator.userAgent || '';
   var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
+  function sync() {
+    if (!btn) return;
+    var top = (window.scrollY || window.pageYOffset || 0) < 320;
+    btn.hidden = !(deferred && top);
+  }
   if (!standalone) {
     window.addEventListener('beforeinstallprompt', function (e) {
       e.preventDefault();
       deferred = e;
-      if (btn) btn.hidden = false;
+      sync();
     });
+    window.addEventListener('scroll', sync, {passive: true});
     window.addEventListener('appinstalled', function () {
-      if (btn) btn.hidden = true;
+      deferred = null;
+      sync();
       if (tip) tip.hidden = true;
     });
     if (btn) btn.addEventListener('click', function () {
       if (!deferred) { if (tip) tip.hidden = false; return; }
       deferred.prompt();
-      deferred.userChoice.then(function () { deferred = null; btn.hidden = true; });
+      deferred.userChoice.then(function () { deferred = null; sync(); });
     });
     if (isIOS && tip) {
       var off = false;
