@@ -1,4 +1,4 @@
-const CACHE = 'lyth-pwa-v1';
+const CACHE = 'lyth-pwa-v2';
 const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
@@ -22,6 +22,8 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  // الفيديو بيتشغّل من الشبكة على طول (مش بيتخزن) عشان مياكلش مساحة على الموبايل
+  if (req.destination === 'video' || url.pathname.indexOf('/videos/') !== -1) return;
 
   if (req.mode === 'navigate') {
     e.respondWith((async () => {
