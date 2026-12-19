@@ -7,7 +7,14 @@
 <meta name="description" content="محاضرات وملفات رابعة مساحة مرتّبة مادة مادة: مذكرة، مقالي، أسئلة، وأسئلة محلولة.">
 <meta name="theme-color" content="#1e1b4b">
 <meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="script-src 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline'; worker-src 'self'">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="محاضراتي">
 <style>
   *,*::before,*::after{box-sizing:border-box}
   :root{
@@ -221,6 +228,27 @@
     .file:hover{background-color:#f8fafc}
     .chip{transition:transform .14s ease}
     .chip:hover{transform:translateY(-1px)}
+  }
+  /* ================= تثبيت كتطبيق (PWA) ================= */
+  .installbtn{
+    position:fixed; left:50%; transform:translateX(-50%); bottom:16px; z-index:60;
+    background:#312e81; color:#fff; border:0; border-radius:999px;
+    padding:12px 24px; font:inherit; font-size:15px; font-weight:700; cursor:pointer;
+    box-shadow:0 14px 30px -14px rgba(49,46,129,.95);
+  }
+  .installbtn[hidden]{display:none}
+  .iostip{
+    position:fixed; left:12px; right:12px; bottom:14px; z-index:60;
+    display:flex; align-items:center; gap:10px; justify-content:space-between;
+    background:#fff; border:1px solid var(--line); border-radius:16px;
+    padding:11px 14px; font-size:14.5px; line-height:1.6;
+    box-shadow:0 18px 36px -22px rgba(15,23,42,.55);
+  }
+  .iostip[hidden]{display:none}
+  .iostip b{color:#312e81}
+  .iostip .x{
+    border:0; background:#eef1f9; color:#312e81; font:inherit; font-weight:700;
+    width:28px; height:28px; border-radius:50%; cursor:pointer; flex:none;
   }
 </style>
 </head>
@@ -642,6 +670,54 @@
     empty.classList.toggle('show', shown === 0);
   }
   q.addEventListener('input', apply);
+})();
+</script>
+<button id="installBtn" class="installbtn" type="button" hidden>ثبّت التطبيق</button>
+<div id="iosTip" class="iostip" hidden>
+  <span>للتثبيت على الآيفون: اضغط <b>مشاركة</b> ثم <b>إضافة إلى الشاشة الرئيسية</b>.</span>
+  <button id="iosClose" class="x" type="button" aria-label="إغلاق">×</button>
+</div>
+<script>
+(function () {
+  var btn = document.getElementById('installBtn');
+  var tip = document.getElementById('iosTip');
+  var close = document.getElementById('iosClose');
+  var deferred = null;
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  if (!standalone) {
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferred = e;
+      if (btn) btn.hidden = false;
+    });
+    window.addEventListener('appinstalled', function () {
+      if (btn) btn.hidden = true;
+      if (tip) tip.hidden = true;
+    });
+    if (btn) btn.addEventListener('click', function () {
+      if (!deferred) { if (tip) tip.hidden = false; return; }
+      deferred.prompt();
+      deferred.userChoice.then(function () { deferred = null; btn.hidden = true; });
+    });
+    if (isIOS && tip) {
+      var off = false;
+      try { off = localStorage.getItem('iostip-off') === '1'; } catch (e) {}
+      if (!off) tip.hidden = false;
+    }
+  }
+  if (close) close.addEventListener('click', function () {
+    if (tip) tip.hidden = true;
+    try { localStorage.setItem('iostip-off', '1'); } catch (e) {}
+  });
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    });
+  }
 })();
 </script>
 </body>

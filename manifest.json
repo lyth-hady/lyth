@@ -1,0 +1,19 @@
+{
+  "name": "محاضرات رابعة مساحة",
+  "short_name": "محاضراتي",
+  "description": "محاضرات وملفات رابعة مساحة مرتّبة مادة مادة: مذكرة، مقالي، أسئلة، وأسئلة محلولة.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#f1f4fb",
+  "theme_color": "#1e1b4b",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
