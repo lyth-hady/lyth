@@ -1,4 +1,4 @@
-const CACHE = 'lyth-pwa-v4';
+const CACHE = 'lyth-pwa-v5';
 const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
